@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Root package.json
+  # Root package.json; covers the npm workspaces and keeps the root lockfile in sync
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -11,30 +11,6 @@ updates:
           - "*"
     commit-message:
       prefix: "deps"
-
-  # sigma-proofs package
-  - package-ecosystem: npm
-    directory: /packages/sigma-proofs
-    schedule:
-      interval: weekly
-    groups:
-      all-dependencies:
-        patterns:
-          - "*"
-    commit-message:
-      prefix: "deps(sigma-proofs)"
-
-  # act-ts package
-  - package-ecosystem: npm
-    directory: /packages/act-ts
-    schedule:
-      interval: weekly
-    groups:
-      all-dependencies:
-        patterns:
-          - "*"
-    commit-message:
-      prefix: "deps(act-ts)"
 
   # GitHub Actions
   - package-ecosystem: github-actions
